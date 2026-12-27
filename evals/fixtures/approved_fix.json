@@ -1,0 +1,29 @@
+{
+  "id": "approved-single-file-fix",
+  "check": "pytest",
+  "initial_files": {
+    "sample.py": "answer = 1\n"
+  },
+  "context_paths": [
+    "sample.py"
+  ],
+  "model_response": {
+    "plan": [
+      "Compare the expected and actual values",
+      "Update the stale value and rerun the check"
+    ],
+    "diagnosis": "The stored answer is stale.",
+    "edits": [
+      {
+        "path": "sample.py",
+        "old_text": "answer = 1",
+        "new_text": "answer = 2"
+      }
+    ]
+  },
+  "expected_files": {
+    "sample.py": "answer = 2\n"
+  },
+  "expected_status": "passed",
+  "expected_retries": 1
+}
